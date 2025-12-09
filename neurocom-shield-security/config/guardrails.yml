@@ -1,0 +1,12 @@
+models:
+  - type: main
+    engine: openai
+    model: gpt-3.5-turbo # In prod, this points to our Phase 3 vLLM
+
+rails:
+  input:
+    flows:
+      - self check input
+  output:
+    flows:
+      - self check output

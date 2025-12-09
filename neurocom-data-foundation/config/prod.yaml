@@ -1,0 +1,20 @@
+environment: production
+
+kafka:
+  bootstrap_servers: "b-1.neurocom-msk.kafka.us-east-1.amazonaws.com:9092"
+  group_id: "neurocom-prod-group"
+  auto_offset_reset: "latest"
+  topics:
+    cdrs: "telco-cdrs-prod"
+    logs: "network-logs-prod"
+
+storage:
+  type: "s3"
+  endpoint_url: "https://s3.us-east-1.amazonaws.com"
+  # Keys should be injected via Environment Variables in Prod
+  bucket_name: "neurocom-lake-prod"
+  region: "us-east-1"
+
+spark:
+  master: "k8s://https://kubernetes.default.svc"
+  app_name: "NeuroCom-Prod"

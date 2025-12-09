@@ -1,0 +1,48 @@
+version: "3.8"
+
+services:
+  # --- Generative AI Inference (TelcoGPT) ---
+  vllm-server:
+    image: vllm/vllm-openai:latest
+    container_name: telcogpt-inference
+    runtime: nvidia
+    environment:
+      - HUGGING_FACE_HUB_TOKEN=${HF_TOKEN}
+    ports:
+      - "8000:8000"
+    command: >
+      --model meta-llama/Meta-Llama-3-70B-Instruct 
+      --quantization awq 
+      --enable-lora 
+      --lora-modules netops-slm=/app/models/adapters/netops_slm_v1 sales-slm=/app/models/adapters/sales_slm_v1
+      --max-lora-rank 64
+    deploy:
+      resources:
+        reservations:
+          devices:
+            - driver: nvidia
+              count: 2
+              capabilities: [gpu]
+
+  # --- Predictive Model Training ---
+  churn-trainer:
+    build:
+      context: .
+      dockerfile: Dockerfile.training
+    container_name: churn-training-job
+    volumes:
+      - ./../../neurocom-data-foundation/data:/data # Mount Phase 1 Data
+      - ./models:/app/models
+    command: python scripts/train_churn.py
+
+  # --- SLM Fine-Tuning Job ---
+  slm-finetuner:
+    build:
+      context: .
+      dockerfile: Dockerfile.training
+    runtime: nvidia
+    volumes:
+      - ./models:/app/models
+    environment:
+      - CUDA_VISIBLE_DEVICES=0
+    command: python scripts/train_netops.py

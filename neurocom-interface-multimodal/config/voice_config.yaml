@@ -1,0 +1,9 @@
+voice:
+  stt_model: "systran/faster-whisper-medium" # Optimized Whisper
+  tts_model: "suno/bark-small" # Efficient Bark
+  sample_rate: 24000
+  latency_optimization: true
+
+edge:
+  target_format: "gguf" # For CPU/Mobile inference
+  quantization_level: "q4_k_m" # 4-bit quantization

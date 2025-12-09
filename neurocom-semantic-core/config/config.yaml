@@ -1,0 +1,17 @@
+app:
+  env: development
+
+vector_store:
+  host: "localhost"
+  port: "19530"
+  collection_name: "telco_docs_v1"
+  embedding_dim: 1024  # Matches BGE-M3 model
+
+knowledge_graph:
+  uri: "bolt://localhost:7687"
+  user: "neo4j"
+  password: "password123"
+
+embedding_model:
+  name: "BAAI/bge-m3"
+  device: "cpu" # Change to 'cuda' for GPU

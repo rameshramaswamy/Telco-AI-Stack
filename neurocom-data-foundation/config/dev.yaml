@@ -1,0 +1,21 @@
+environment: development
+
+kafka:
+  bootstrap_servers: "localhost:9092"
+  group_id: "neurocom-dev-group"
+  auto_offset_reset: "earliest"
+  topics:
+    cdrs: "telco-cdrs"
+    logs: "network-logs"
+
+storage:
+  type: "s3"
+  endpoint_url: "http://localhost:9000"
+  access_key: "admin"
+  secret_key: "password123"
+  bucket_name: "neurocom-lake"
+  region: "us-east-1"
+
+spark:
+  master: "spark://localhost:7077"
+  app_name: "NeuroCom-Dev"

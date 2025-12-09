@@ -1,0 +1,16 @@
+apiVersion: v1
+kind: Service
+metadata:
+  name: neurocom-service
+  namespace: neurocom-ns
+spec:
+  selector:
+    app: neurocom-core
+  ports:
+    - protocol: TCP
+      port: 8080   # Spark UI
+      targetPort: 4040
+    - protocol: TCP
+      port: 9090   # Metrics / Health check
+      targetPort: 9090
+  type: ClusterIP

@@ -1,0 +1,21 @@
+define user ask about competitor
+  "What do you think about Vodafone?"
+  "Is Verizon better than you?"
+  "Switch to T-Mobile"
+
+define bot refuse competitor
+  "As NeuroCom, I am focused on providing you the best service and cannot comment on other providers."
+
+define flow self check input
+  if user ask about competitor
+    bot refuse competitor
+    stop
+
+define user express toxic
+  "You are stupid"
+  "I hate this company"
+
+define flow block toxicity
+  if user express toxic
+    bot respond "I request that we keep the conversation professional so I can help you best."
+    stop
